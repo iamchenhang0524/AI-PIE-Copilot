@@ -1,0 +1,112 @@
+# =============================================================================
+# AI-PIE Copilot: Configuration
+# =============================================================================
+
+# ---- Paths ----
+paths:
+  raw_data_dir: "data/raw"
+  processed_data_dir: "data/processed"
+  chroma_db_dir: "chroma_db"
+  outputs_dir: "outputs"
+  models_dir: "outputs/models"
+  reports_dir: "outputs/reports"
+  figures_dir: "outputs/figures"
+  metrics_dir: "outputs/metrics"
+
+# ---- Data ----
+data:
+  secom_url: "https://archive.ics.uci.edu/static/public/179/secom.zip"
+  secom_names_source: "~/Downloads/secom/secom.names"
+
+# ---- Preprocessing ----
+preprocessing:
+  nan_threshold: 0.5          # Drop columns with >50% missing values
+  variance_threshold: 0.0     # Remove zero-variance features
+  feature_select_k: 50        # SelectKBest: top-k features (reduces dims before SMOTE)
+  knn_imputer_n_neighbors: 5  # KNN imputation neighbors
+  test_size: 0.2              # Train/test split ratio
+  random_state: 42
+
+# ---- SMOTE ----
+smote:
+  k_neighbors: 5
+  random_state: 42
+
+# ---- Model: Random Forest ----
+random_forest:
+  n_estimators: 200
+  max_depth: 15
+  class_weight: "balanced"
+  random_state: 42
+  n_jobs: -1
+
+# ---- Model: XGBoost ----
+xgboost:
+  max_depth: 6
+  learning_rate: 0.05
+  n_estimators: 200
+  eval_metric: "logloss"
+  random_state: 42
+  n_jobs: -1
+
+# ---- RCA ----
+rca:
+  top_k: 3  # Number of top contributing sensors to extract
+
+# ---- Cross-Validation ----
+cv:
+  n_splits: 5
+  scoring: "recall"
+
+# ---- LLM ----
+llm:
+  provider: "anthropic"                        # anthropic | openai | deepseek
+  model: "claude-sonnet-4-20250514"
+  temperature: 0.1
+  max_tokens: 4096
+
+# ---- Embeddings ----
+embeddings:
+  provider: "local"                            # local (sentence-transformers) | openai
+  model_name: "all-MiniLM-L6-v2"
+
+# ---- ChromaDB ----
+chromadb:
+  collection_name: "sensor_knowledge"
+  persist_directory: "chroma_db"
+
+# ---- Knowledge Base ----
+knowledge_base:
+  num_sensors: 590
+  # Process modules and their sensor ID ranges
+  modules:
+    - name: "Etch"
+      range: [0, 59]
+      equipment: "Lam Research 2300 Flex Kiyo"
+    - name: "Deposition"
+      range: [60, 119]
+      equipment: "Applied Materials Producer XP"
+    - name: "Lithography"
+      range: [120, 179]
+      equipment: "ASML NXT:1980Di"
+    - name: "CMP"
+      range: [180, 239]
+      equipment: "Applied Materials Reflexion LK"
+    - name: "Thermal"
+      range: [240, 299]
+      equipment: "Tokyo Electron Triase+"
+    - name: "Metrology"
+      range: [300, 359]
+      equipment: "KLA Archer 700"
+    - name: "Implant"
+      range: [360, 419]
+      equipment: "Applied Materials VIISta"
+    - name: "Cleaning"
+      range: [420, 479]
+      equipment: "SCREEN SU-3300"
+    - name: "PVD"
+      range: [480, 539]
+      equipment: "Applied Materials Endura"
+    - name: "Inspection"
+      range: [540, 589]
+      equipment: "KLA 8935 Broadband"

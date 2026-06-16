@@ -1,0 +1,39 @@
+# AI-PIE Copilot: Dependencies
+# Core data science
+pandas>=2.0
+numpy>=1.24
+scikit-learn>=1.3
+scipy>=1.10
+
+# ML models
+xgboost>=2.0
+imbalanced-learn>=0.12
+
+# Visualization
+matplotlib>=3.7
+seaborn>=0.13
+
+# LLM & Agent framework
+langchain>=0.3
+langchain-core>=0.3
+langchain-openai>=0.2
+langchain-chroma>=0.2
+langchain-community>=0.3
+
+# Vector database
+chromadb>=0.5
+
+# Embeddings
+sentence-transformers>=3.0
+
+# LLM API clients
+openai>=1.0
+tiktoken>=0.5
+
+# Configuration & utilities
+pyyaml>=6.0
+joblib>=1.3
+
+# Notebook
+jupyter>=1.0
+ipykernel>=6.0

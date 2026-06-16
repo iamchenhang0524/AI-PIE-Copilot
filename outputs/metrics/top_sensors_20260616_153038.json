@@ -1,0 +1,18 @@
+{
+  "model": "xgboost",
+  "timestamp": "20260616_153038",
+  "top_sensors": [
+    {
+      "sensor_id": "sensor_103",
+      "importance_score": 0.09345172345638275
+    },
+    {
+      "sensor_id": "sensor_059",
+      "importance_score": 0.031478315591812134
+    },
+    {
+      "sensor_id": "sensor_431",
+      "importance_score": 0.02962700091302395
+    }
+  ]
+}
